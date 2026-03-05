@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strona Główna | PSDSalem.com</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,700&family=Lilita+One&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red:        #E82A2A;
+    --red-bright: #FF4444;
+    --red-light:  #FFE8E8;
+    --red-dark:   #B01010;
+    --white:      #FFFFFF;
+    --sky:        #EDF6FF;
+    --gold:       #F5A623;
+    --gold-light: #FFF4DC;
+    --text-dark:  #1A1A2E;
+    --text-mid:   #4A4A6A;
+    --text-light: #8888AA;
+    --border:     rgba(26,26,46,0.1);
+    --shadow:     0 4px 24px rgba(26,26,46,0.09);
+    --shadow-lg:  0 12px 48px rgba(26,26,46,0.14);
+  }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 108px; }
+
+  body {
+    background: var(--white);
+    color: var(--text-dark);
+    font-family: 'Nunito', sans-serif;
+    font-size: 17px;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* ══════════════════
+     NAV WRAPPER
+  ══════════════════ */
+  .nav-wrapper {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 200;
+  }
+
+  nav {
+    background: var(--white);
+    border-bottom: 2px solid var(--red);
+    padding: 0 32px;
+    box-shadow: 0 2px 16px rgba(232,42,42,0.1);
+  }
+
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 62px;
+  }
+
+  .nav-brand {
+    font-family: 'Lilita One', sans-serif;
+    font-size: 1.55rem;
+    letter-spacing: 0.03em;
+    color: var(--red);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-flag {
+    display: flex;
+    flex-direction: column;
+    width: 28px; height: 20px;
+    border-radius: 3px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.18);
+    flex-shrink: 0;
+  }
+  .nav-flag .f-w { flex: 1; background: #fff; border-bottom: 1px solid #eee; }
+  .nav-flag .f-r { flex: 1; background: var(--red); }
+
+  .nav-right { display: flex; align-items: center; gap: 12px; }
+
+  /* Language toggle */
+  .lang-toggle {
+    display: flex;
+    align-items: center;
+    background: var(--red-light);
+    border: 2px solid var(--red);
+    border-radius: 100px;
+    overflow: hidden;
+    height: 36px;
+  }
+  .lang-btn {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    padding: 0 13px;
+    height: 100%;
+    border: none;
+    cursor: pointer;
+    background: transparent;
+    color: var(--red);
+    transition: background 0.2s, color 0.2s;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .lang-btn.active { background: var(--red); color: #fff; }
+  .lang-sep { width: 1px; height: 60%; background: var(--red); opacity: 0.25; }
+
+  /* Hamburger */
+  .hamburger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 42px; height: 42px;
+    cursor: pointer;
+    background: var(--red);
+    border: none;
+    border-radius: 10px;
+    padding: 9px 10px;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .hamburger:hover { background: var(--red-bright); transform: scale(1.05); }
+  .hamburger span {
+    display: block; width: 100%; height: 2px;
+    background: #fff; border-radius: 2px;
+    transform-origin: center;
+    transition: transform 0.3s ease, opacity 0.3s ease, width 0.3s ease;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; width: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* Full-screen drawer */
+  .menu-drawer {
+    position: fixed; inset: 0;
+    background: var(--red);
+    z-index: 150;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    pointer-events: none;
+    opacity: 0; transform: translateY(-16px);
+    transition: opacity 0.32s ease, transform 0.32s ease;
+    overflow: hidden;
+  }
+  .menu-drawer::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px; border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+    top: -200px; right: -200px; pointer-events: none;
+  }
+  .menu-drawer::after {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px; border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+    bottom: -150px; left: -100px; pointer-events: none;
+  }
+  .menu-drawer.open { opacity: 1; transform: translateY(0); pointer-events: all; }
+  .menu-drawer-inner {
+    text-align: center; width: 100%; max-width: 520px;
+    padding: 40px; position: relative; z-index: 1;
+  }
+  .menu-drawer-label {
+    font-family: 'Nunito', sans-serif; font-weight: 800;
+    font-size: 0.7rem; letter-spacing: 0.4em;
+    color: rgba(255,255,255,0.45); text-transform: uppercase;
+    margin-bottom: 32px; display: block;
+  }
+  .drawer-link {
+    display: block;
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+    font-weight: 900; color: rgba(255,255,255,0.9);
+    text-decoration: none; padding: 14px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    transition: color 0.2s, padding-left 0.25s;
+  }
+  .drawer-link:first-of-type { border-top: 1px solid rgba(255,255,255,0.15); }
+  .drawer-link:hover { color: var(--gold); padding-left: 18px; }
+  .drawer-link.active-page { color: #fff; font-style: italic; }
+  .drawer-link .link-num {
+    font-family: 'Nunito', sans-serif; font-size: 0.7rem;
+    font-weight: 800; letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.32); margin-right: 14px;
+    vertical-align: middle;
+  }
+  .drawer-close-hint {
+    margin-top: 32px; font-size: 0.72rem;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(255,255,255,0.22);
+  }
+
+  /* Section tabs */
+  .section-tabs {
+    background: var(--red);
+    overflow-x: auto; scrollbar-width: none;
+    border-bottom: 3px solid rgba(0,0,0,0.08);
+  }
+  .section-tabs::-webkit-scrollbar { display: none; }
+  .section-tabs-inner {
+    max-width: 1200px; margin: 0 auto;
+    padding: 0 32px; display: flex;
+    align-items: center; height: 46px; gap: 4px;
+  }
+  .tab-link {
+    font-family: 'Nunito', sans-serif; font-weight: 800;
+    font-size: 0.72rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: rgba(255,255,255,0.6);
+    text-decoration: none; padding: 6px 16px;
+    border-radius: 20px; white-space: nowrap;
+    transition: color 0.2s, background 0.2s;
+  }
+  .tab-link:hover { color: #fff; background: rgba(255,255,255,0.15); }
+  .tab-link.tab-active { color: var(--red); background: #fff; }
+  .tab-divider { width: 1px; height: 14px; background: rgba(255,255,255,0.2); flex-shrink: 0; }
+
+  /* ══════════════════
+     HERO
+  ══════════════════ */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(150deg, var(--red) 0%, #C01515 50%, #850D0D 100%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 140px 40px 80px;
+    position: relative; overflow: hidden;
+  }
+
+  /* Polish flag stripe at top */
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 8px;
+    background: linear-gradient(to right, #fff 50%, var(--red) 50%);
+  }
+
+  /* Dot pattern */
+  .hero::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events: none;
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 800px; }
+
+  .hero-pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 100px; padding: 8px 20px;
+    font-size: 0.8rem; font-weight: 800;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: rgba(255,255,255,0.9); margin-bottom: 28px;
+  }
+  .pill-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--gold);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.5); opacity: 0.7; }
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    line-height: 1.05; color: #fff; margin-bottom: 16px;
+  }
+  .hero h1 span { color: var(--gold); }
+
+  .hero-address {
+    font-size: 1rem; font-weight: 600;
+    color: rgba(255,255,255,0.65);
+    letter-spacing: 0.04em; margin-bottom: 40px;
+    display: flex; align-items: center;
+    justify-content: center; gap: 8px;
+  }
+  .hero-address::before { content: '📍'; font-size: 1rem; }
+
+  .hero-cta-row {
+    display: flex; gap: 16px;
+    justify-content: center; flex-wrap: wrap;
+    margin-bottom: 60px;
+  }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #fff; color: var(--red);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900; font-size: 0.9rem;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    text-decoration: none; padding: 14px 28px;
+    border-radius: 100px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: none; cursor: pointer;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent;
+    border: 2px solid rgba(255,255,255,0.5);
+    color: #fff;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800; font-size: 0.9rem;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    text-decoration: none; padding: 14px 28px;
+    border-radius: 100px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.1); }
+
+  /* Quick-info cards */
+  .hero-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px; width: 100%; max-width: 760px;
+  }
+  .hero-card {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 16px; padding: 22px 20px;
+    text-align: center;
+    transition: background 0.25s, transform 0.25s;
+  }
+  .hero-card:hover { background: rgba(255,255,255,0.2); transform: translateY(-3px); }
+  .hero-card-icon { font-size: 2rem; margin-bottom: 8px; display: block; }
+  .hero-card-val {
+    font-family: 'Fraunces', serif; font-weight: 900;
+    font-size: 1.6rem; color: var(--gold);
+    line-height: 1; display: block; margin-bottom: 4px;
+  }
+  .hero-card-label {
+    font-size: 0.78rem; font-weight: 700;
+    color: rgba(255,255,255,0.75);
+    letter-spacing: 0.06em; text-transform: uppercase;
+  }
+
+  /* Scroll cue */
+  .scroll-cue {
+    position: absolute; bottom: 28px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column;
+    align-items: center; gap: 8px;
+    color: rgba(255,255,255,0.4);
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    z-index: 2;
+  }
+  .scroll-arrow {
+    width: 28px; height: 28px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  .scroll-arrow::after {
+    content: '↓'; font-size: 0.8rem; color: rgba(255,255,255,0.5);
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(5px); }
+  }
+
+  /* ══════════════════
+     TICKER
+  ══════════════════ */
+  .ticker-bar { background: var(--gold); padding: 12px 0; overflow: hidden; }
+  .ticker-inner {
+    display: flex; animation: ticker 26s linear infinite;
+    width: max-content;
+  }
+  .ticker-text {
+    font-family: 'Lilita One', sans-serif;
+    font-size: 0.95rem; letter-spacing: 0.08em;
+    color: #fff; white-space: nowrap; padding: 0 20px;
+  }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ══════════════════
+     SECTION UTILS
+  ══════════════════ */
+  .content-wrap { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+  .section-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--red-light); color: var(--red);
+    font-size: 0.72rem; font-weight: 800;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    padding: 6px 14px; border-radius: 100px; margin-bottom: 16px;
+  }
+  .section-tag::before { content: '●'; font-size: 0.5rem; }
+
+  .section-title {
+    font-family: 'Fraunces', serif; font-weight: 900;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    color: var(--text-dark); line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .section-title em { color: var(--red); font-style: italic; }
+  .section-title span { color: var(--red); }
+
+  .section-lead {
+    font-size: 1.05rem; color: var(--text-mid);
+    max-width: 640px; line-height: 1.8;
+  }
+
+  /* fade-up animation */
+  .fade-up {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ══════════════════
+     EVENT BANNER
+  ══════════════════ */
+  .event-section {
+    background: var(--sky);
+    padding: 80px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .event-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: center;
+  }
+  .event-img-wrap {
+    position: relative;
+    border-radius: 24px; overflow: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+  .event-img-wrap img {
+    width: 100%; display: block;
+    transition: transform 0.4s ease;
+  }
+  .event-img-wrap:hover img { transform: scale(1.03); }
+  .event-badge {
+    position: absolute; top: 20px; left: 20px;
+    background: var(--gold);
+    color: #fff; font-family: 'Lilita One', sans-serif;
+    font-size: 0.8rem; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 8px 16px;
+    border-radius: 100px;
+    box-shadow: 0 4px 16px rgba(245,166,35,0.4);
+  }
+  .event-info { padding: 20px 0; }
+  .event-info h3 {
+    font-family: 'Fraunces', serif; font-weight: 900;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    color: var(--text-dark); line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .event-info h3 span { color: var(--red); }
+  .event-info p {
+    color: var(--text-mid); font-size: 1rem;
+    line-height: 1.75; margin-bottom: 32px;
+  }
+
+  /* ══════════════════
+     MISSION SECTION
+  ══════════════════ */
+  .mission-section { background: var(--white); padding: 90px 0; }
+  .mission-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px; align-items: start;
+  }
+  .mission-photo-wrap {
+    border-radius: 24px; overflow: hidden;
+    box-shadow: var(--shadow-lg); position: relative;
+  }
+  .mission-photo-wrap img {
+    width: 100%; display: block;
+    filter: saturate(0.95);
+    transition: filter 0.4s;
+  }
+  .mission-photo-wrap:hover img { filter: saturate(1.05); }
+  .mission-photo-caption {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 20px 24px;
+    background: linear-gradient(to top, rgba(26,26,46,0.75), transparent);
+    color: rgba(255,255,255,0.85);
+    font-size: 0.82rem; font-weight: 600; font-style: italic;
+  }
+  .mission-text p {
+    font-size: 1rem; color: var(--text-mid);
+    line-height: 1.85; margin-bottom: 1.2em;
+  }
+  .mission-text p:last-child { margin-bottom: 0; }
+  .mission-text em { color: var(--red); font-style: italic; }
+
+  /* Schedule highlight card */
+  .schedule-card {
+    background: var(--red);
+    border-radius: 20px; padding: 28px 32px;
+    margin-top: 32px; display: flex;
+    align-items: center; gap: 20px;
+    box-shadow: 0 8px 32px rgba(232,42,42,0.25);
+  }
+  .schedule-icon {
+    font-size: 2.5rem; flex-shrink: 0;
+    background: rgba(255,255,255,0.15);
+    width: 64px; height: 64px;
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .schedule-info {}
+  .schedule-info strong {
+    display: block; font-family: 'Fraunces', serif;
+    font-weight: 900; font-size: 1.3rem;
+    color: #fff; margin-bottom: 4px;
+  }
+  .schedule-info span {
+    font-size: 0.88rem; font-weight: 600;
+    color: rgba(255,255,255,0.75); letter-spacing: 0.04em;
+  }
+
+  /* Values strip */
+  .values-strip {
+    background: var(--red);
+    padding: 60px 0;
+  }
+  .values-strip-inner {
+    max-width: 1200px; margin: 0 auto; padding: 0 40px;
+  }
+  .values-title {
+    font-family: 'Fraunces', serif; font-weight: 900;
+    font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+    color: #fff; text-align: center; margin-bottom: 40px;
+  }
+  .values-title span { color: var(--gold); }
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+  }
+  .value-item {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 16px; padding: 24px 16px;
+    text-align: center;
+    transition: background 0.25s, transform 0.25s;
+  }
+  .value-item:hover { background: rgba(255,255,255,0.2); transform: translateY(-4px); }
+  .value-icon { font-size: 2rem; display: block; margin-bottom: 10px; }
+  .value-label {
+    font-family: 'Fraunces', serif; font-weight: 700;
+    font-size: 1rem; color: #fff;
+    font-style: italic;
+  }
+
+  /* ══════════════════
+     AWARDS SECTION
+  ══════════════════ */
+  .awards-section {
+    background: var(--sky); padding: 90px 0;
+    border-top: 1px solid var(--border);
+  }
+  .awards-header { text-align: center; margin-bottom: 52px; }
+  .awards-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+  }
+  .award-card {
+    background: var(--white);
+    border-radius: 16px; overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.25s, box-shadow 0.25s;
+    border: 2px solid transparent;
+  }
+  .award-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--gold);
+  }
+  .award-card img {
+    width: 100%; display: block;
+    object-fit: cover; height: 220px;
+    filter: saturate(0.8);
+    transition: filter 0.3s;
+  }
+  .award-card:hover img { filter: saturate(1.1); }
+  .award-card-footer {
+    padding: 12px 14px;
+    font-size: 0.78rem; font-weight: 700;
+    color: var(--text-mid); letter-spacing: 0.04em;
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+
+  /* ══════════════════
+     CTA BAND
+  ══════════════════ */
+  .cta-band {
+    background: linear-gradient(135deg, var(--text-dark) 0%, #2A1A3E 100%);
+    padding: 80px 40px; text-align: center;
+  }
+  .cta-band h2 {
+    font-family: 'Fraunces', serif; font-weight: 900;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    color: #fff; margin-bottom: 16px; line-height: 1.1;
+  }
+  .cta-band h2 span { color: var(--gold); }
+  .cta-band p {
+    color: rgba(255,255,255,0.6);
+    font-size: 1rem; margin-bottom: 36px;
+    max-width: 520px; margin-left: auto; margin-right: auto;
+    line-height: 1.75;
+  }
+  .cta-band p + p { margin-top: 0; margin-bottom: 36px; }
+
+  /* ══════════════════
+     FOOTER
+  ══════════════════ */
+  footer {
+    background: var(--text-dark);
+    padding: 64px 40px 40px;
+  }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 56px; margin-bottom: 48px;
+  }
+  .footer-brand {
+    font-family: 'Lilita One', sans-serif;
+    font-size: 2rem; color: #fff; display: block;
+    margin-bottom: 10px;
+  }
+  .footer-brand span { color: var(--red-bright); }
+  .footer-tagline {
+    font-size: 0.9rem; font-weight: 600;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.65; margin-bottom: 24px;
+  }
+  .social-links { display: flex; gap: 12px; }
+  .social-btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 10px 20px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 100px; color: rgba(255,255,255,0.65);
+    text-decoration: none; font-size: 0.8rem;
+    font-weight: 800; letter-spacing: 0.08em;
+    text-transform: uppercase; transition: all 0.2s;
+  }
+  .social-btn:hover { background: var(--red); border-color: var(--red); color: #fff; }
+  .footer-col-title {
+    font-size: 0.72rem; font-weight: 800;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(255,255,255,0.3); margin-bottom: 18px;
+  }
+  .footer-nav-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-nav-list a {
+    color: rgba(255,255,255,0.5); text-decoration: none;
+    font-size: 0.92rem; font-weight: 600; transition: color 0.2s;
+  }
+  .footer-nav-list a:hover { color: var(--red-bright); }
+  .footer-bottom {
+    max-width: 1200px; margin: 0 auto;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    display: flex; justify-content: space-between;
+    align-items: center; font-size: 0.78rem;
+    font-weight: 600; color: rgba(255,255,255,0.22);
+  }
+
+  /* ══════════════════
+     RESPONSIVE
+  ══════════════════ */
+  @media (max-width: 900px) {
+    .hero-cards { grid-template-columns: 1fr 1fr 1fr; }
+    .event-grid { grid-template-columns: 1fr; gap: 36px; }
+    .mission-grid { grid-template-columns: 1fr; gap: 40px; }
+    .values-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .awards-grid { grid-template-columns: 1fr 1fr; }
+    .footer-inner { grid-template-columns: 1fr; gap: 36px; }
+    .tab-link { padding: 5px 10px; font-size: 0.65rem; }
+    .hero-cta-row { flex-direction: column; align-items: center; }
+  }
+  @media (max-width: 600px) {
+    .hero-cards { grid-template-columns: 1fr; }
+    .values-grid { grid-template-columns: 1fr 1fr; }
+    .awards-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- FULL-SCREEN MENU DRAWER -->
+<div class="menu-drawer" id="menuDrawer">
+  <div class="menu-drawer-inner">
+    <span class="menu-drawer-label">Nawigacja — PSDSalem.com</span>
+    <a class="drawer-link active-page" href="psdsalem_home.html"><span class="link-num">01</span><span data-pl="Strona Główna" data-en="Home">Strona Główna</span></a>
+    <a class="drawer-link" href="psdsalem_patron_v2.html"><span class="link-num">02</span><span data-pl="Patron Szkoły" data-en="School Patron">Patron Szkoły</span></a>
+    <a class="drawer-link" href="https://www.psdsalem.com/blank-2"><span class="link-num">03</span><span data-pl="Informacje" data-en="Information">Informacje</span></a>
+    <a class="drawer-link" href="https://www.psdsalem.com/blank-3"><span class="link-num">04</span><span data-pl="Wydarzenia" data-en="Events">Wydarzenia</span></a>
+    <a class="drawer-link" href="https://www.psdsalem.com/blank-4"><span class="link-num">05</span><span data-pl="Kalendarz Szkolny" data-en="School Calendar">Kalendarz Szkolny</span></a>
+    <a class="drawer-link" href="https://www.psdsalem.com/blank-5"><span class="link-num">06</span><span data-pl="Kontakt" data-en="Contact">Kontakt</span></a>
+    <a class="drawer-link" href="https://www.psdsalem.com/blank-6"><span class="link-num">07</span><span data-pl="Sponsorzy" data-en="Sponsors">Sponsorzy</span></a>
+    <p class="drawer-close-hint" data-pl="Naciśnij ESC lub kliknij poza menu aby zamknąć" data-en="Press ESC or click outside to close">Naciśnij ESC lub kliknij poza menu aby zamknąć</p>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav-wrapper">
+  <nav>
+    <div class="nav-inner">
+      <a class="nav-brand" href="psdsalem_home.html">
+        <div class="nav-flag"><div class="f-w"></div><div class="f-r"></div></div>
+        PSDSalem
+      </a>
+      <div class="nav-right">
+        <div class="lang-toggle">
+          <button class="lang-btn active" id="btnPL" onclick="setLang('pl')">🇵🇱 PL</button>
+          <div class="lang-sep"></div>
+          <button class="lang-btn" id="btnEN" onclick="setLang('en')">🇺🇸 EN</button>
+        </div>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+  <div class="section-tabs">
+    <div class="section-tabs-inner">
+      <a class="tab-link tab-active" href="#section-hero" data-pl="Główna" data-en="Home">Główna</a>
+      <div class="tab-divider"></div>
+      <a class="tab-link" href="#section-event" data-pl="Wydarzenie" data-en="Event">Wydarzenie</a>
+      <div class="tab-divider"></div>
+      <a class="tab-link" href="#section-mission" data-pl="Nasza Misja" data-en="Our Mission">Nasza Misja</a>
+      <div class="tab-divider"></div>
+      <a class="tab-link" href="#section-values" data-pl="Wartości" data-en="Values">Wartości</a>
+      <div class="tab-divider"></div>
+      <a class="tab-link" href="#section-awards" data-pl="Nagrody" data-en="Awards">Nagrody</a>
+      <div class="tab-divider"></div>
+      <a class="tab-link" href="#section-contact" data-pl="Kontakt" data-en="Contact">Kontakt</a>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="section-hero">
+  <div class="hero-content">
+    <div class="hero-pill">
+      <div class="pill-dot"></div>
+      <span data-pl="Salem, Massachusetts" data-en="Salem, Massachusetts">Salem, Massachusetts</span>
+    </div>
+    <h1 data-pl="Polska Szkoła Dokształcająca im. Tadeusza Kościuszki" data-en="Polish Supplementary School of Tadeusz Kościuszko">
+      Polska Szkoła<br>Dokształcająca<br><span>im. Tadeusza Kościuszki</span>
+    </h1>
+    <p class="hero-address">
+      <span data-pl="28 St Peter St, Salem, Massachusetts 01970" data-en="28 St Peter St, Salem, Massachusetts 01970">28 St Peter St, Salem, Massachusetts 01970</span>
+    </p>
+    <div class="hero-cta-row">
+      <a class="btn-primary" href="#section-mission">
+        <span data-pl="Nasza Misja" data-en="Our Mission">Nasza Misja</span> →
+      </a>
+      <a class="btn-outline" href="psdsalem_patron_v2.html">
+        <span data-pl="Patron Szkoły" data-en="Meet Our Patron">Patron Szkoły</span>
+      </a>
+    </div>
+    <div class="hero-cards">
+      <div class="hero-card">
+        <span class="hero-card-icon">📅</span>
+        <span class="hero-card-val" data-pl="Sobota" data-en="Saturday">Sobota</span>
+        <span class="hero-card-label" data-pl="Każdy tydzień" data-en="Every week">Każdy tydzień</span>
+      </div>
+      <div class="hero-card">
+        <span class="hero-card-icon">🕤</span>
+        <span class="hero-card-val">9:30–13:00</span>
+        <span class="hero-card-label" data-pl="Godziny zajęć" data-en="Class hours">Godziny zajęć</span>
+      </div>
+      <div class="hero-card">
+        <span class="hero-card-icon">🎓</span>
+        <span class="hero-card-val" data-pl="K–12" data-en="K–12">K–12</span>
+        <span class="hero-card-label" data-pl="Wszystkie klasy" data-en="All grades">Wszystkie klasy</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue">
+    <div class="scroll-arrow"></div>
+    <span data-pl="Przewiń" data-en="Scroll">Przewiń</span>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-bar">
+  <div class="ticker-inner">
+    <span class="ticker-text">JĘZYK POLSKI ✦ KULTURA ✦ HISTORIA ✦ TRADYCJA ✦ TOŻSAMOŚĆ ✦ POLISH LANGUAGE ✦ CULTURE ✦ HISTORY ✦ TRADITION ✦ IDENTITY ✦&nbsp;</span>
+    <span class="ticker-text">JĘZYK POLSKI ✦ KULTURA ✦ HISTORIA ✦ TRADYCJA ✦ TOŻSAMOŚĆ ✦ POLISH LANGUAGE ✦ CULTURE ✦ HISTORY ✦ TRADITION ✦ IDENTITY ✦&nbsp;</span>
+  </div>
+</div>
+
+<!-- EVENT SECTION -->
+<section class="event-section" id="section-event">
+  <div class="content-wrap">
+    <div class="event-grid">
+      <div class="event-img-wrap fade-up">
+        <div class="event-badge" data-pl="Nadchodzące wydarzenie" data-en="Upcoming Event">Nadchodzące wydarzenie</div>
+        <img src="https://static.wixstatic.com/media/10b8f4_34fe1207b7294a54a5ca215d27323099~mv2.png/v1/fill/w_900,h_675,al_c,lg_1,q_85,enc_avif,quality_auto/2026%20Plakat%20Teatr.png" alt="2026 Plakat Teatr" />
+      </div>
+      <div class="event-info fade-up" style="transition-delay:.15s">
+        <div class="section-tag" data-pl="Szkoła żyje!" data-en="School is alive!">Szkoła żyje!</div>
+        <h3 data-pl="Spektakl Teatralny 2026" data-en="Theater Performance 2026">Spektakl <span>Teatralny</span> 2026</h3>
+        <p data-pl="Każdego roku nasza szkoła organizuje wyjątkowe wydarzenia kulturalne, które łączą uczniów, rodziców i całą polonijną społeczność Salem. Nasz coroczny spektakl teatralny to wyjątkowa okazja, aby zobaczyć talenty naszych uczniów i poczuć ducha polskiej kultury." data-en="Every year our school organizes unique cultural events that bring together students, parents and the entire Polish community of Salem. Our annual theater performance is a special opportunity to witness our students' talents and feel the spirit of Polish culture.">Każdego roku nasza szkoła organizuje wyjątkowe wydarzenia kulturalne, które łączą uczniów, rodziców i całą polonijną społeczność Salem. Nasz coroczny spektakl teatralny to wyjątkowa okazja, aby zobaczyć talenty naszych uczniów i poczuć ducha polskiej kultury.</p>
+        <a class="btn-primary" href="https://www.psdsalem.com/blank-3" style="display:inline-flex;">
+          <span data-pl="Więcej wydarzeń" data-en="More Events">Więcej wydarzeń</span> →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION SECTION -->
+<section class="mission-section" id="section-mission">
+  <div class="content-wrap">
+    <div class="mission-grid">
+      <div class="fade-up">
+        <div class="mission-photo-wrap">
+          <img src="https://static.wixstatic.com/media/10b8f4_af4ba8389ed241d78b6ece43b42eacc7~mv2.jpg/v1/fill/w_900,h_600,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Group%20photo%20with%20teachers_edited.jpg" alt="Uczniowie i nauczyciele PSDSalem" />
+          <div class="mission-photo-caption" data-pl="Uczniowie i nauczyciele PSDSalem" data-en="PSDSalem students and teachers">Uczniowie i nauczyciele PSDSalem</div>
+        </div>
+        <div class="schedule-card">
+          <div class="schedule-icon">📅</div>
+          <div class="schedule-info">
+            <strong data-pl="Zajęcia co sobotę" data-en="Classes every Saturday">Zajęcia co sobotę</strong>
+            <span data-pl="9:30 – 13:00 • 28 St Peter St, Salem MA" data-en="9:30 AM – 1:00 PM • 28 St Peter St, Salem MA">9:30 – 13:00 • 28 St Peter St, Salem MA</span>
+          </div>
+        </div>
+      </div>
+      <div class="fade-up" style="transition-delay:.15s">
+        <div class="section-tag" data-pl="Nasza Misja" data-en="Our Mission">Nasza Misja</div>
+        <h2 class="section-title">
+          <span data-pl="Przekazujemy" data-en="We Pass On">Przekazujemy</span><br>
+          <em data-pl="polskie dziedzictwo" data-en="Polish heritage">polskie dziedzictwo</em>
+        </h2>
+        <div class="mission-text">
+          <p data-pl="Pragniemy, aby czas spędzony w polskiej szkole był dla nas wszystkich miłym przeżyciem teraz i miłym wspomnieniem po latach. Nasza szkoła tętni życiem w każdą sobotę od 9:30 do 13:00." data-en="We want the time spent at the Polish school to be a wonderful experience now and a fond memory for years to come. Our school comes alive every Saturday from 9:30 AM to 1:00 PM.">Pragniemy, aby czas spędzony w polskiej szkole był dla nas wszystkich miłym przeżyciem teraz i miłym wspomnieniem po latach. Nasza szkoła tętni życiem w każdą sobotę od 9:30 do 13:00.</p>
+          <p data-pl='Odbywają się tu systematyczne i dobrze zorganizowane "wycieczki" po Polsce — bardzo ciekawe i zaplanowane spotkania z ojczyzną pod kierunkiem wykwalifikowanych nauczycieli.' data-en='We take well-organized "journeys" through Poland — fascinating, thoughtfully planned encounters with the homeland, guided by qualified teachers.'>Odbywają się tu systematyczne i dobrze zorganizowane "wycieczki" po Polsce — bardzo ciekawe i zaplanowane spotkania z ojczyzną pod kierunkiem wykwalifikowanych nauczycieli.</p>
+          <p data-pl="Chcemy przekazać uczniom bogactwo kultury i system wartości, który pozwoli im poznać swoje korzenie i dziedzictwo narodowe przodków. Jako placówka oświatowa na emigracji jesteśmy rodziną." data-en="We want to pass on to our students the richness of culture and a value system that will help them discover their roots and the national heritage of their ancestors. As a school in the diaspora, we are a family.">Chcemy przekazać uczniom bogactwo kultury i system wartości, który pozwoli im poznać swoje korzenie i dziedzictwo narodowe przodków. Jako placówka oświatowa na emigracji jesteśmy rodziną.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES STRIP -->
+<div class="values-strip" id="section-values">
+  <div class="values-strip-inner">
+    <h2 class="values-title fade-up">
+      <span data-pl="Nasze" data-en="Our">Nasze</span> <span data-pl="Wartości" data-en="Values">Wartości</span>
+    </h2>
+    <div class="values-grid">
+      <div class="value-item fade-up" style="transition-delay:.05s">
+        <span class="value-icon">🇵🇱</span>
+        <span class="value-label" data-pl="Patriotyzm" data-en="Patriotism">Patriotyzm</span>
+      </div>
+      <div class="value-item fade-up" style="transition-delay:.1s">
+        <span class="value-icon">🤝</span>
+        <span class="value-label" data-pl="Uczciwość" data-en="Honesty">Uczciwość</span>
+      </div>
+      <div class="value-item fade-up" style="transition-delay:.15s">
+        <span class="value-icon">❤️</span>
+        <span class="value-label" data-pl="Miłość" data-en="Love">Miłość</span>
+      </div>
+      <div class="value-item fade-up" style="transition-delay:.2s">
+        <span class="value-icon">🌍</span>
+        <span class="value-label" data-pl="Tolerancja" data-en="Tolerance">Tolerancja</span>
+      </div>
+      <div class="value-item fade-up" style="transition-delay:.25s">
+        <span class="value-icon">🎓</span>
+        <span class="value-label" data-pl="Godność" data-en="Dignity">Godność</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AWARDS SECTION -->
+<section class="awards-section" id="section-awards">
+  <div class="content-wrap">
+    <div class="awards-header fade-up">
+      <div class="section-tag" data-pl="Wyróżnienia i dyplomy" data-en="Recognition & Awards">Wyróżnienia i dyplomy</div>
+      <h2 class="section-title" data-pl="Jesteśmy z siebie dumni" data-en="We Are Proud of Our Achievements">Jesteśmy <em data-pl="z siebie dumni" data-en="of our achievements">z siebie dumni</em></h2>
+      <p class="section-lead" data-pl="Nasza szkoła jest doceniana przez władze polskie i lokalne społeczności za wyjątkową pracę na rzecz polskiej kultury i edukacji w Salem." data-en="Our school is recognized by Polish authorities and local communities for its exceptional work promoting Polish culture and education in Salem.">Nasza szkoła jest doceniana przez władze polskie i lokalne społeczności za wyjątkową pracę na rzecz polskiej kultury i edukacji w Salem.</p>
+    </div>
+    <div class="awards-grid">
+      <div class="award-card fade-up" style="transition-delay:.05s">
+        <img src="https://static.wixstatic.com/media/10b8f4_a51a661307fa439ea6c1d07385a7cd71~mv2.jpg/v1/fill/w_400,h_533,al_c,q_80,enc_avif,quality_auto/List%20od%20Prezydenta.jpg" alt="List od Prezydenta" />
+        <div class="award-card-footer" data-pl="List od Prezydenta" data-en="Letter from the President">List od Prezydenta</div>
+      </div>
+      <div class="award-card fade-up" style="transition-delay:.1s">
+        <img src="https://static.wixstatic.com/media/10b8f4_e7a1d53dab174f458135685d80a50152~mv2.jpg/v1/fill/w_400,h_533,al_c,q_80,enc_avif,quality_auto/List%20gratulacyjny.jpg" alt="List Gratulacyjny" />
+        <div class="award-card-footer" data-pl="List Gratulacyjny" data-en="Congratulatory Letter">List Gratulacyjny</div>
+      </div>
+      <div class="award-card fade-up" style="transition-delay:.15s">
+        <img src="https://static.wixstatic.com/media/10b8f4_a4bf91b596aa4891a67349e7be2cd429~mv2.jpg/v1/fill/w_400,h_533,al_c,q_80,enc_avif,quality_auto/Dyplom.jpg" alt="Dyplom" />
+        <div class="award-card-footer" data-pl="Dyplom" data-en="Diploma">Dyplom</div>
+      </div>
+      <div class="award-card fade-up" style="transition-delay:.2s">
+        <img src="https://static.wixstatic.com/media/10b8f4_269bf91da3ca43478e1337c28b17e0e3~mv2.jpg/v1/fill/w_400,h_533,al_c,q_80,enc_avif,quality_auto/Wyroznienie.jpg" alt="Wyróżnienie" />
+        <div class="award-card-footer" data-pl="Wyróżnienie" data-en="Distinction">Wyróżnienie</div>
+      </div>
+      <div class="award-card fade-up" style="transition-delay:.25s">
+        <img src="https://static.wixstatic.com/media/10b8f4_17adbbe782fd47ec8ee5ae516154616a~mv2.jpg/v1/fill/w_400,h_533,al_c,q_80,enc_avif,quality_auto/Dyplom%202.jpg" alt="Dyplom 2" />
+        <div class="award-card-footer" data-pl="Dyplom 2" data-en="Diploma 2">Dyplom 2</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band fade-up" id="section-contact">
+  <h2>
+    <span data-pl="Dołącz do naszej" data-en="Join Our">Dołącz do naszej</span>
+    <span data-pl=" rodziny" data-en=" Family"> rodziny</span> 🇵🇱
+  </h2>
+  <p data-pl="Szukasz polskiej szkoły dla swojego dziecka w Salem? Zapraszamy na zajęcia każdej soboty! Skontaktuj się z nami, aby dowiedzieć się więcej." data-en="Looking for a Polish school for your child in Salem? Join us every Saturday! Contact us to find out more.">Szukasz polskiej szkoły dla swojego dziecka w Salem? Zapraszamy na zajęcia każdej soboty! Skontaktuj się z nami, aby dowiedzieć się więcej.</p>
+  <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+    <a class="btn-primary" href="https://www.psdsalem.com/blank-5">
+      <span data-pl="Skontaktuj się" data-en="Contact Us">Skontaktuj się</span> →
+    </a>
+    <a class="btn-outline" href="https://www.psdsalem.com/blank-4" style="border-color:rgba(255,255,255,0.4); color:#fff;">
+      <span data-pl="Kalendarz szkolny" data-en="School Calendar">Kalendarz szkolny</span>
+    </a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <span class="footer-brand">PSD<span>Salem</span></span>
+      <p class="footer-tagline" data-pl="Polska Szkoła Dokształcająca im. Tadeusza Kościuszki w Salem" data-en="Polish Supplementary School of Tadeusz Kościuszko in Salem">Polska Szkoła Dokształcająca<br>im. Tadeusza Kościuszki w Salem</p>
+      <div class="social-links">
+        <a href="https://www.facebook.com/profile.php?id=100077974275554" class="social-btn" target="_blank">Facebook</a>
+        <a href="https://www.youtube.com/channel/UCOKcQh198O47TtytcLeannQ" class="social-btn" target="_blank">YouTube</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title" data-pl="Nawigacja" data-en="Navigation">Nawigacja</div>
+      <ul class="footer-nav-list">
+        <li><a href="psdsalem_home.html" data-pl="Strona Główna" data-en="Home">Strona Główna</a></li>
+        <li><a href="psdsalem_patron_v2.html" data-pl="Patron Szkoły" data-en="School Patron">Patron Szkoły</a></li>
+        <li><a href="https://www.psdsalem.com/blank-2" data-pl="Informacje" data-en="Information">Informacje</a></li>
+        <li><a href="https://www.psdsalem.com/blank-3" data-pl="Wydarzenia" data-en="Events">Wydarzenia</a></li>
+        <li><a href="https://www.psdsalem.com/blank-4" data-pl="Kalendarz Szkolny" data-en="School Calendar">Kalendarz Szkolny</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title" data-pl="Kontakt" data-en="Contact">Kontakt</div>
+      <ul class="footer-nav-list">
+        <li><a href="https://www.psdsalem.com/blank-5" data-pl="Kontakt" data-en="Contact">Kontakt</a></li>
+        <li><a href="https://www.psdsalem.com/blank-6" data-pl="Sponsorzy" data-en="Sponsors">Sponsorzy</a></li>
+        <li><a href="https://www.psdsalem.com/blank-3" data-pl="Wydarzenia" data-en="Events">Wydarzenia</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span data-pl="©2024 PSDSalem.com — Wszelkie prawa zastrzeżone" data-en="©2024 PSDSalem.com — All rights reserved">©2024 PSDSalem.com — Wszelkie prawa zastrzeżone</span>
+    <span data-pl="im. Tadeusza Kościuszki" data-en="Tadeusz Kościuszko School">im. Tadeusza Kościuszki</span>
+  </div>
+</footer>
+
+<script>
+  // Fade-up observer
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+  // Hamburger
+  const btn = document.getElementById('hamburgerBtn');
+  const drawer = document.getElementById('menuDrawer');
+  function openMenu()  { drawer.classList.add('open');    btn.classList.add('open');    btn.setAttribute('aria-expanded','true');  document.body.style.overflow='hidden'; }
+  function closeMenu() { drawer.classList.remove('open'); btn.classList.remove('open'); btn.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
+  btn.addEventListener('click', () => drawer.classList.contains('open') ? closeMenu() : openMenu());
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+  drawer.addEventListener('click', e => { if (e.target === drawer) closeMenu(); });
+
+  // Active tab scroll spy
+  const sectionIds = ['section-hero','section-event','section-mission','section-values','section-awards','section-contact'];
+  const tabLinks = document.querySelectorAll('.tab-link');
+  const setActive = (href) => tabLinks.forEach(t => t.classList.toggle('tab-active', t.getAttribute('href') === href));
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) setActive('#' + e.target.id); });
+  }, { rootMargin: '-30% 0px -60% 0px', threshold: 0 });
+  sectionIds.forEach(id => { const el = document.getElementById(id); if (el) spy.observe(el); });
+  tabLinks.forEach(link => {
+    link.addEventListener('click', e => {
+      const href = link.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        e.preventDefault();
+        const el = document.querySelector(href);
+        if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 112, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // Language toggle
+  let currentLang = 'pl';
+  function setLang(lang) {
+    if (lang === currentLang) return;
+    currentLang = lang;
+    document.getElementById('btnPL').classList.toggle('active', lang === 'pl');
+    document.getElementById('btnEN').classList.toggle('active', lang === 'en');
+    document.documentElement.lang = lang;
+
+    document.querySelectorAll('[data-pl][data-en]').forEach(el => {
+      if (el.tagName === 'TITLE') return;
+      const val = el.dataset[lang];
+      if (!val) return;
+      if (el.children.length > 0 && !['SPAN','EM','STRONG'].includes(el.tagName)) {
+        // skip elements with block children — handled separately
+        return;
+      }
+      el.textContent = val;
+    });
+
+    // Elements that need innerHTML (contain HTML tags in translation)
+    const heroH1 = document.querySelector('.hero h1');
+    if (heroH1) {
+      heroH1.innerHTML = lang === 'en'
+        ? 'Polish Supplementary<br>School of<br><span>Tadeusz Kościuszko</span>'
+        : 'Polska Szkoła<br>Dokształcająca<br><span>im. Tadeusza Kościuszki</span>';
+    }
+
+    const sectionTitle = document.querySelector('.section-title');
+    if (sectionTitle) {
+      sectionTitle.innerHTML = lang === 'en'
+        ? '<span>We Pass On</span><br><em>Polish heritage</em>'
+        : '<span>Przekazujemy</span><br><em>polskie dziedzictwo</em>';
+    }
+
+    const awardsTitle = document.querySelector('.awards-header .section-title');
+    if (awardsTitle) {
+      awardsTitle.innerHTML = lang === 'en'
+        ? 'We Are <em>Proud of Our Achievements</em>'
+        : 'Jesteśmy <em>z siebie dumni</em>';
+    }
+
+    const ctaH2 = document.querySelector('.cta-band h2');
+    if (ctaH2) {
+      ctaH2.innerHTML = lang === 'en'
+        ? 'Join Our <span>Family</span> 🇵🇱'
+        : 'Dołącz do naszej <span>rodziny</span> 🇵🇱';
+    }
+
+    const footerTagline = document.querySelector('.footer-tagline');
+    if (footerTagline) {
+      footerTagline.innerHTML = lang === 'en'
+        ? 'Polish Supplementary School<br>of Tadeusz Kościuszko in Salem'
+        : 'Polska Szkoła Dokształcająca<br>im. Tadeusza Kościuszki w Salem';
+    }
+
+    const valTitle = document.querySelector('.values-title');
+    if (valTitle) {
+      valTitle.innerHTML = lang === 'en'
+        ? '<span>Our</span> <span>Values</span>'
+        : '<span>Nasze</span> <span>Wartości</span>';
+    }
+
+    // Subtle flash
+    document.body.style.transition = 'opacity 0.15s';
+    document.body.style.opacity = '0.93';
+    setTimeout(() => { document.body.style.opacity = '1'; }, 150);
+  }
+</script>
+</body>
+</html>
